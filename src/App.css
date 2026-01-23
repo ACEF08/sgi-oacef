@@ -1,42 +1,352 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* src/App.css */
+
+/* ==========================================================================
+   DESIGN SYSTEM & CSS VARIABLES
+   ========================================================================== */
+
+   :root {
+    /* --- Layout --- */
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 60px;
+    --header-height: 60px;
+    --transition-speed: 0.3s;
+    
+    /* --- Sombras --- */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* --- Bordes --- */
+    --border-radius-sm: 0.25rem;
+    --border-radius-md: 0.5rem;
+    --border-radius-lg: 0.75rem;
+
+    /* ========================================================================
+       MODO CLARO (LIGHT THEME)
+       ======================================================================== */
+    
+    /* --- Fondos --- */
+    --color-bg-page: #f0f2f5;
+    --color-bg-content: #ffffff;
+    --color-bg-content-alt: #f8f9fa;
+    
+    /* --- Texto --- */
+    --color-text-primary: #212529;
+    --color-text-secondary: #6c757d;
+    --color-text-accent: #0b5ed7;
+    --color-text-on-primary: #ffffff;
+    --color-text-on-primary-muted: rgba(255, 255, 255, 0.85);
+
+    /* --- Color Primario (Acento) --- */
+    --color-primary: #0b5ed7;
+    --color-primary-light: #4c8af4;
+    --color-primary-dark: #1e3b8b;
+    --color-primary-rgb: 11, 94, 215;
+    
+    /* --- Colores Semánticos (con variantes dark/light) --- */
+    --color-success: #198754; --color-success-light: #28a745; --color-success-dark: #146c43;
+    --color-danger: #dc3545;  --color-danger-light: #e5484d; --color-danger-dark: #b02a37;
+    --color-warning: #ffc107; --color-warning-light: #f0ad4e; --color-warning-dark: #997404;
+    --color-info: #0dcaf0;    --color-info-light: #17a2b8;   --color-info-dark: #087990;
+    --color-purple: #6f42c1;  --color-purple-light: #8a63d2; --color-purple-dark: #581c87;
+
+    /* --- Colores para Insignias (Badges) --- */
+    --color-badge-green-bg: #d1e7dd;  --color-badge-green-text: #0a3622;
+    --color-badge-blue-bg: #cfe2ff;   --color-badge-blue-text: #042f66;
+    --color-badge-yellow-bg: #fff3cd; --color-badge-yellow-text: #664d03;
+    --color-badge-red-bg: #f8d7da;    --color-badge-red-text: #58151c;
+    --color-badge-purple-bg: #e9d5ff; --color-badge-purple-text: #581c87;
+
+    /* --- Bordes --- */
+    --color-border: #dee2e6;
+    
+    /* --- Degradados --- */
+    --gradient-sidebar: linear-gradient(90deg, var(--color-primary-dark) 0%, var(--color-primary-light) 100%);
+    --gradient-header: linear-gradient(90deg, var(--color-primary-light) 0%, var(--color-primary-dark) 100%);
+    --gradient-hero: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary-dark) 100%);
+    --gradient-text: linear-gradient(135deg, #1e3b8b 0%, #0b5ed7 100%);
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* ==========================================================================
+   MODO NOCHE (DARK THEME)
+   ========================================================================== */
+:root[data-theme='dark'] {
+    /* --- Fondos --- */
+    --color-bg-page: #0A1929;
+    --color-bg-content: #0D2544;
+    --color-bg-content-alt: #1E293B;
+    
+    /* --- Texto --- */
+    --color-text-primary: #E2E8F0;
+    --color-text-secondary: #94A3B8;
+    --color-text-accent: #60A5FA;
+    --color-text-on-primary: #ffffff;
+    --color-text-on-primary-muted: rgba(255, 255, 255, 0.85);
+
+    /* --- Color Primario (Acento) --- */
+    --color-primary: #2563EB;
+    --color-primary-light: #60A5FA;
+    --color-primary-dark: #1E40AF;
+    --color-primary-rgb: 37, 99, 235;
+
+    /* --- Colores Semánticos (con variantes dark/light) --- */
+    --color-success: #28a745;  --color-success-light: #34d399; --color-success-dark: #15803d;
+    --color-danger: #e5484d;   --color-danger-light: #f87171; --color-danger-dark: #be123c;
+    --color-warning: #f0ad4e;  --color-warning-light: #facc15; --color-warning-dark: #d97706;
+    --color-info: #17a2b8;      --color-info-light: #60a5fa;   --color-info-dark: #0e7490;
+    --color-purple: #8a63d2;   --color-purple-light: #a78bfa; --color-purple-dark: #6d28d9;
+
+    /* --- Colores para Insignias (Badges) --- */
+    --color-badge-green-bg: #1c3b32;  --color-badge-green-text: #a3d9b1;
+    --color-badge-blue-bg: #1a3558;   --color-badge-blue-text: #a8c5e9;
+    --color-badge-yellow-bg: #4a3c23; --color-badge-yellow-text: #f8dca9;
+    --color-badge-red-bg: #3e2226;    --color-badge-red-text: #f3b9bb;
+    --color-badge-purple-bg: #3b2a53; --color-badge-purple-text: #d5bbed;
+
+    /* --- Bordes --- */
+    --color-border: #334155;
+    
+    /* --- Degradados --- */
+    --gradient-sidebar: linear-gradient(90deg, #1E40AF 0%, #0D2544 100%);
+    --gradient-header: linear-gradient(90deg, #1E40AF 0%, #0D2544 100%);
+    --gradient-hero: linear-gradient(135deg, #1D4ED8 0%, #3B82F6 100%);
+    --gradient-text: linear-gradient(135deg, #60A5FA 0%, #E2E8F0 100%);
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+
+/* ==========================================================================
+   ESTILOS BASE Y RESET
+   ========================================================================== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    margin: 0;
+    font-size: 14px;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* ==========================================================================
+   ESTILOS GLOBALES DE TEXTO
+   ========================================================================== */
+h1, h2, h3, h4 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    color: var(--color-text-primary);
 }
 
-.card {
-  padding: 2em;
+/* ==========================================================================
+   ESTILO DE TÍTULO DE PÁGINA
+   ========================================================================== */
+.dashboard-title, .card-title {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    background: var(--gradient-text) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    color: transparent !important;
 }
 
-.read-the-docs {
-  color: #888;
+.dashboard-title {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem !important; 
+}
+
+.card-title {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* ==========================================================================
+   ESTRUCTURA PRINCIPAL (LAYOUT) - ¡CORREGIDO!
+   ========================================================================== */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content-wrapper {
+    flex-grow: 1; /* Hace que el contenido principal ocupe el espacio disponible */
+    padding: 1.5rem;
+    margin-top: var(--header-height); /* Solo el contenido tiene margen superior */
+    margin-left: var(--sidebar-width);
+    transition: margin-left var(--transition-speed) ease-in-out;
+}
+
+.main-footer {
+    flex-grow: 0; /* El footer no crece */
+    padding: 1rem 1.5rem;
+    margin-left: var(--sidebar-width);
+    transition: margin-left var(--transition-speed) ease-in-out;
+    background-color: var(--color-bg-content-alt); /* Un color de fondo para distinguirlo */
+    border-top: 1px solid var(--color-border);
+}
+
+/* Regla para el estado colapsado */
+.sidebar-collapse .content-wrapper,
+.sidebar-collapse .main-footer {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+/* =========================================================================
+   DISEÑO RESPONSIVO (MEDIA QUERIES) - ¡CORREGIDO!
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    .content-wrapper, .main-footer {
+        margin-left: var(--sidebar-collapsed-width);
+    }
+}
+
+@media (max-width: 768px) {
+    .content-wrapper, .main-footer {
+        margin-left: 0;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .content-wrapper, .main-footer {
+        padding: 0.75rem;
+    }
+}
+
+/* =========================================================================
+   ESTILOS PARA EL MENÚ DE USUARIO (HEADER)
+   ========================================================================== */
+
+.custom-user-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    background-color: var(--color-bg-content);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-xl);
+    min-width: 300px;
+    z-index: 1050;
+    padding: 0.6rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px) scale(0.95);
+    transform-origin: top right;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.custom-user-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.custom-menu-header {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    text-align: center;
+    border-radius: var(--border-radius-md);
+}
+
+.dropdown-user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dropdown-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.75rem;
+}
+
+.dropdown-user-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-on-primary);
+}
+
+.dropdown-user-email {
+    font-size: 0.9rem;
+    color: var(--color-text-on-primary-muted);
+    opacity: 0.9;
+}
+
+.dropdown-user-role {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-on-primary);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 99px;
+    padding: 0.25rem 0.75rem;
+}
+
+.custom-menu-body {
+    padding: 0.5rem 0;
+}
+
+.custom-menu-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+    color: var(--color-text-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.custom-menu-item:hover {
+    background-color: var(--color-bg-content-alt);
+    color: var(--color-text-accent);
+    transform: translateX(4px);
+}
+
+.custom-menu-item i {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+    margin-right: 1rem;
+    color: var(--color-text-secondary);
+}
+
+.custom-menu-item span {
+    flex-grow: 1;
+}
+
+.custom-menu-item:hover i {
+    color: var(--color-text-accent);
+}
+
+.custom-menu-divider {
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 0.5rem 0;
+}
+
+.custom-menu-item.danger {
+    color: var(--color-danger);
+}
+
+.custom-menu-item.danger:hover {
+    background-color: var(--color-badge-red-bg);
+    color: var(--color-danger-dark);
+}
+
+.custom-menu-item.danger i, .custom-menu-item.danger:hover i {
+    color: currentColor;
 }

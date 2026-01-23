@@ -1,0 +1,150 @@
+/* src/components/MapSidebar.css */
+
+/* --- Contenedor Principal y Cabecera --- */
+.sidebar-content {
+    padding: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    /* Añadimos padding para alinear con la lista */
+    padding: 0 0.25rem;
+}
+
+.summary-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    margin: 0; /* Eliminamos margen para que el flexbox lo controle */
+}
+
+.summary-title .icon {
+    margin-right: 0.75rem;
+    color: var(--color-text-accent);
+}
+
+/* --- Botón para Limpiar Selección --- */
+.clear-selection-btn {
+    background: var(--color-bg-content-alt);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-accent);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.clear-selection-btn:hover {
+    background-color: var(--color-accent-light);
+    color: var(--color-text-on-primary);
+}
+
+.clear-selection-btn .fas {
+    margin-right: 0.4rem;
+}
+
+/* --- Lista de Distritos --- */
+.district-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.district-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.85rem;
+    border-radius: var(--border-radius-md);
+    background-color: var(--color-bg-content-alt);
+    transition: all 0.2s ease;
+    border: 1px solid transparent; /* Borde transparente para evitar saltos en hover/selected */
+    cursor: pointer;
+}
+
+.district-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* --- Estilo para el Distrito Seleccionado --- */
+.district-item.selected {
+    background-color: var(--color-accent-x-light);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(0);
+}
+
+.district-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.district-name, .district-count {
+    transition: color 0.2s ease;
+}
+
+.district-item.selected .district-name {
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.district-item.selected .district-count {
+    background-color: var(--color-accent);
+    color: var(--color-text-on-primary);
+}
+
+
+.district-name {
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.district-count {
+    font-weight: 700;
+    color: var(--color-text-accent);
+    background-color: var(--color-bg-page);
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--border-radius-sm);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* --- Barra de Progreso --- */
+.progress-bar-container {
+    width: 100%;
+    background-color: var(--color-border);
+    border-radius: var(--border-radius-sm);
+    height: 8px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--gradient-header);
+    border-radius: var(--border-radius-sm);
+}
+
+.district-item.selected .progress-bar {
+    background: var(--color-accent);
+}
+
+/* --- Mensaje sin resultados --- */
+.no-results-message {
+    padding: 2rem;
+    text-align: center;
+    color: var(--color-text-secondary);
+}

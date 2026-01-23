@@ -1,0 +1,78 @@
+/* src/components/DirectAccess.css */
+
+/* --- Diseño para Tarjetas de Acceso Directo --- */
+.access-card {
+  background-color: var(--color-bg-content);
+  border-radius: 12px; 
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: var(--shadow-md); 
+}
+
+.access-card:hover {
+  transform: translateY(-4px); 
+  box-shadow: var(--shadow-lg); 
+  border-color: var(--color-primary); 
+}
+
+.access-card .icon-platform {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem; 
+}
+
+.access-card .access-card-text h6 {
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+  color: var(--color-text-primary);
+}
+
+.access-card .access-card-text small {
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+/* Icono dentro del card-header del componente DirectAccess */
+.card-header .icon-platform {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    background-color: rgba(255, 255, 255, 0.25); /* bg-opacity-25 */
+}
+
+.bg-gradient-primary { 
+    background: var(--gradient-hero); 
+}
+
+/* --- Media Queries para Responsividad --- */
+@media (max-width: 576px) {
+    .access-card {
+        padding: 0.75rem;
+        gap: 0.75rem;
+    }
+
+    .access-card .icon-platform {
+        width: 40px;
+        height: 40px;
+        font-size: 1.3rem;
+    }
+
+    .access-card .access-card-text h6 {
+        font-size: 0.9rem;
+    }
+}

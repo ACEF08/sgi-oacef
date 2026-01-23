@@ -1,0 +1,62 @@
+/* ==========================================================================
+   CAMPOS DE FORMULARIO FLOTANTES (VERSIÓN FINAL Y PRECISA)
+   ========================================================================== */
+
+.form-group.floating { 
+    position: relative; 
+}
+
+.form-group.floating input,
+.form-group.floating textarea {
+    width: 100%;
+    height: 54px; /* Altura fija para consistencia */
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    border-bottom: 2px solid var(--color-border) !important;
+    font-size: 1rem;
+    color: var(--color-text-primary);
+    transition: border-color 0.2s ease-out;
+    padding: 0 0.1rem; /* Padding simple para el texto */
+}
+
+.form-group.floating input:focus,
+.form-group.floating textarea:focus {
+    outline: none !important;
+    border-bottom-color: var(--color-primary) !important;
+}
+
+.form-group.floating textarea { 
+    min-height: 54px; 
+    height: auto !important; 
+    resize: vertical; 
+    padding-top: 1.25rem; /* Padding superior para que el texto no empiece tan arriba */
+}
+
+/* --- ESTADO INICIAL DE LA ETIQUETA (COMO UN PLACEHOLDER) --- */
+.form-group.floating label {
+    position: absolute;
+    top: 70%;
+    left: 0.2rem;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    pointer-events: none;
+    transition: all 0.2s ease-out;
+    background-color: transparent;
+    /* ¡LA CORRECCIÓN CLAVE! Anula la altura de línea heredada. */
+    line-height: 1;
+}
+
+/* --- ESTADO ACTIVO DE LA ETIQUETA (ARRIBA Y PEQUEÑA) --- */
+.form-group.floating:focus-within label,
+.form-group.floating input:not(:placeholder-shown) + label,
+.form-group.floating textarea:not(:placeholder-shown) + label {
+    top: 0;
+    transform: translateY(-50%) scale(0.8);
+    color: var(--color-primary);
+    font-weight: 600;
+    background-color: var(--color-bg-content);
+    padding: 0 0.25rem; 
+    left: 0;
+}

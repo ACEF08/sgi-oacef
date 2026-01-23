@@ -1,0 +1,35 @@
+/* src/pages/Inicio.css */
+
+/* ================================================
+   ESTRUCTURA PRINCIPAL DE LA PÁGINA DE INICIO
+   ================================================ */
+
+.inicio-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Espacio entre las filas principales */
+}
+
+.inicio-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Espacio entre el banner y la tarjeta de certificación */
+}
+
+/* Estructura responsiva */
+@media (min-width: 992px) { /* Corresponde a lg en Bootstrap */
+  .inicio-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem; /* Espacio entre la columna principal y la barra lateral */
+  }
+
+  .inicio-main-content {
+    flex-grow: 1; /* Permite que la columna principal ocupe el espacio disponible */
+    flex-basis: 66.66%; /* Aproximadamente 8 de 12 columnas */
+  }
+
+  .inicio-sidebar {
+    flex-basis: 33.33%; /* Aproximadamente 4 de 12 columnas */
+  }
+}

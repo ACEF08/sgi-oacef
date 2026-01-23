@@ -1,0 +1,59 @@
+/* src/pages/ViewToggle.css */
+
+/* --- Contenedor Principal del Selector --- */
+.view-toggle {
+    position: relative;
+    display: flex;
+    background-color: var(--color-bg-content-alt);
+    border-radius: var(--border-radius-pill); /* Bordes redondeados para un look de "píldora" */
+    padding: 0.25rem;
+    box-shadow: var(--shadow-inner-lg);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* --- Deslizador del Selector (el "highlight") --- */
+.toggle-slider {
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    width: calc(50% - 0.25rem); /* Ocupa la mitad del espacio menos el padding */
+    background: var(--gradient-primary); /* Gradiente vibrante para el estado activo */
+    border-radius: var(--border-radius-pill);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transición suave */
+    z-index: -1;
+}
+
+/* --- Movimiento del deslizador --- */
+.view-toggle[data-view-mode='heatmap'] .toggle-slider {
+    transform: translateX(100%); /* Se desplaza a la derecha para la segunda opción */
+}
+
+/* --- Botones del Selector --- */
+.toggle-btn {
+    flex: 1; /* Ocupa el espacio disponible de forma equitativa */
+    padding: 0.6rem 1rem;
+    border: none;
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+/* --- Estilo del botón activo (el que está sobre el deslizador) --- */
+.toggle-btn.active {
+    color: var(--color-text-on-primary); /* Texto claro sobre el fondo gradiente */
+    cursor: default;
+}
+
+/* --- Efecto hover para los botones inactivos --- */
+.toggle-btn:not(.active):hover {
+    color: var(--color-text-primary);
+}

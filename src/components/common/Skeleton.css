@@ -1,0 +1,56 @@
+/* src/components/common/Skeleton.css */
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.skeleton {
+    /* Color base del esqueleto, sutilmente más oscuro que el fondo del contenido */
+    background-color: var(--color-bg-content-alt);
+    
+    /* El degradado que crea el efecto de barrido brillante */
+    background-image: linear-gradient(
+        to right, 
+        var(--color-bg-content-alt) 0%, 
+        var(--color-border) 20%, 
+        var(--color-bg-content-alt) 40%, 
+        var(--color-bg-content-alt) 100%
+    );
+    
+    background-repeat: no-repeat;
+    background-size: 2000px 100%; /* El tamaño grande permite el movimiento a través del elemento */
+    
+    /* Aplica la animación */
+    animation: shimmer 2s infinite linear;
+    
+    /* Asegura que el color de fondo se vea mientras carga */
+    display: inline-block;
+    border-radius: var(--border-radius-sm);
+}
+
+/* Modificadores para diferentes formas */
+.skeleton.text {
+    height: 1em;
+    margin-bottom: 0.5em;
+}
+
+.skeleton.title {
+    height: 1.5em;
+    margin-bottom: 1em;
+    font-weight: bold;
+}
+
+.skeleton.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+.skeleton.card {
+    border-radius: var(--border-radius-lg);
+}

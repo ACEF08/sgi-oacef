@@ -1,0 +1,100 @@
+/* src/pages/Geolocalizacion.css */
+
+/* --- Contenedor Principal de la Página --- */
+.geolocalizacion-page {
+    padding: 1rem;
+    background-image: url('https://www.transparenttextures.com/patterns/subtle-carbon.png');
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permite que los elementos se apilen en pantallas pequeñas */
+    gap: 1rem; /* Espacio entre el título y el toggle */
+    margin-bottom: 1.5rem;
+}
+
+/* --- Contenedor del Grid Principal --- */
+.geolocalizacion-container {
+    display: grid;
+    grid-template-columns: 1fr; /* Layout de una columna por defecto para móviles */
+    gap: 1.5rem;
+}
+
+/* --- Contenedores de Tarjetas --- */
+.map-card,
+.sidebar-card,
+.resumen-card {
+    background-color: var(--color-bg-content);
+    border-radius: var(--border-radius-xl);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.map-card {
+    height: 50vh; /* Altura reducida para móviles */
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Columna Lateral (Contiene Resumen y Lista) --- */
+.sidebar-column {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 1.5rem; 
+}
+
+/* --- Tarjeta de Resumen --- */
+.resumen-card { padding: 1.25rem; }
+.total-expedientes {
+    background: var(--gradient-hero);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: var(--color-text-on-primary);
+}
+.total-number { font-size: 2.25rem; font-weight: 800; display: block; }
+.total-label { font-size: 0.9rem; opacity: 0.9; text-transform: uppercase; }
+
+/* --- Tarjeta de la Barra Lateral (Lista de distritos) --- */
+.sidebar-card { padding: 1.25rem; height: auto; }
+
+/* --- Media Queries --- */
+
+/* Pantallas muy pequeñas */
+@media (max-width: 576px) {
+    .geolocalizacion-page { padding: 0.5rem; }
+    .page-header { justify-content: center; text-align: center; }
+}
+
+/* Tablets y pantallas medianas */
+@media (min-width: 768px) {
+    .map-card { height: 60vh; }
+}
+
+/* Pantallas grandes */
+@media (min-width: 1024px) {
+    .geolocalizacion-container {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    }
+    .map-card, .sidebar-column {
+        height: 75vh;
+    }
+    .sidebar-column {
+        grid-template-rows: auto 1fr; 
+        overflow: hidden; 
+    }
+    .sidebar-card {
+        overflow-y: auto; 
+        height: 100%; 
+    }
+}
+
+/* --- Estilos del Mapa (Sin cambios) --- */
+.map-card .leaflet-container {
+    flex-grow: 1;
+    border-radius: var(--border-radius-xl);
+    background-color: var(--color-bg-page);
+}

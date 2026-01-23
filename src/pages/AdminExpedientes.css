@@ -1,0 +1,163 @@
+/* AdminExpedientes.css - Updated: Added horizontal scroll for table; Focus states; Export button styles */
+.container-fluid {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* NEW: CSS Variables para theming fácil */
+:root {
+    --primary-color: #007bff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --secondary-color: #6c757d;
+    --hover-bg: #f2f2f2;
+}
+
+.nav-tabs .nav-link {
+    cursor: pointer;
+    transition: background-color 0.2s ease; /* NEW: Smooth transition */
+}
+
+.nav-tabs .nav-link:focus-visible {
+    outline: 2px solid var(--primary-color); /* NEW: Focus accesible */
+}
+
+.card-header {
+    background-color: #f8f9fa;
+}
+
+/* FIXED: Específico para DataTable + general responsive */
+.rdt_Table {
+    overflow-x: auto;
+    white-space: nowrap; /* FIXED: Previene breaks en textos largos */
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+/* FIXED: Usa variables */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+/* NEW: Para botón export */
+.btn-outline-success {
+    color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: white;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.nav-pills .nav-link {
+    color: var(--primary-color);
+}
+
+.nav-pills .nav-link:focus-visible {
+    outline: 2px solid white; /* NEW: Focus en active */
+}
+
+.rdt_TableCol_Sortable {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.rdt_TableRow:hover {
+    background-color: var(--hover-bg);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    white-space: nowrap; /* FIXED: Mantiene botones en línea */
+}
+
+/* NEW: Hover en checkboxes */
+.toggle-switch-wrapper:hover {
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.custom-pagination {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+.custom-pagination button {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #dee2e6;
+    background: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease; /* NEW: Smooth */
+}
+
+.custom-pagination button:hover:not(:disabled) {
+    background-color: var(--hover-bg);
+}
+
+.custom-pagination button:focus-visible {
+    outline: 2px solid var(--primary-color); /* NEW: Focus */
+}
+
+.custom-pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* FIXED: Expande media query para tabla en mobile */
+@media (max-width: 768px) {
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .rdt_Table {
+        font-size: 0.85rem; /* NEW: Texto más pequeño para fit */
+    }
+    
+    .custom-pagination {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .custom-pagination select,
+    .custom-pagination button {
+        flex: 1;
+        text-align: center;
+    }
+}

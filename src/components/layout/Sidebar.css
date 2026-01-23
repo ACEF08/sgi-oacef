@@ -1,0 +1,391 @@
+/* ==========================================================================
+   ESTILOS GENERALES Y CONTENEDORES (MEJORADOS PARA ELEGANCIAL MODERNA, USANDO VARIABLES GLOBALES)
+   ========================================================================== */
+   .main-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width);
+    z-index: 1038;
+    transition: width var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1),
+                transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow var(--transition-speed) ease;
+    background: var(--gradient-sidebar);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-xl);
+    backdrop-filter: blur(20px); /* Efecto de desenfoque moderno para elegancia */
+  }
+  
+  .sidebar-header {
+    height: var(--header-height);
+    padding: 0 1.5rem; /* Aumentado ligeramente para más espacio */
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* Aumentado para mejor proporción */
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Sombra más sutil */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .sidebar-logo {
+    width: 40px; /* Ligeramente más grande para impacto visual */
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.4s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .sidebar-header:hover .sidebar-logo {
+    transform: rotate(360deg) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .logo-text {
+    color: var(--color-text-on-primary);
+    font-weight: 700;
+    font-size: 1.25rem; /* Ligeramente más grande para elegancia */
+    letter-spacing: -0.025em; /* Kerning moderno */
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.3s ease;
+  }
+  
+  .sidebar-menu {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1rem; /* Aumentado para más aire */
+    scrollbar-width: thin; /* Scrollbar moderna en Firefox */
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+  
+  .sidebar-menu::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .sidebar-menu::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+  }
+  
+  /* ==========================================================================
+     ESTILOS DE ITEMS DE NAVEGACIÓN (REFINADOS PARA PROFESIONALISMO)
+     ========================================================================== */
+  .nav-sidebar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem; /* Reducido para densidad elegante */
+  }
+  
+  .nav-item {
+    position: relative;
+    width: 100%;
+  }
+  
+  .nav-link {
+    display: flex;
+    flex-direction: row; /* Explícitamente row para asegurar icono y texto en línea horizontal */
+    align-items: center;
+    justify-content: flex-start; /* Alineación izquierda para icono-texto */
+    flex-wrap: nowrap; /* Evita wrapping en la línea */
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.875rem 1.25rem; /* Padding más equilibrado */
+    border-radius: var(--border-radius-lg);
+    text-decoration: none;
+    white-space: nowrap; /* Previene wrapping en todo el enlace */
+    color: var(--color-text-on-primary-muted) !important;
+    font-weight: 500;
+    font-size: 0.95rem; /* Tamaño base refinado */
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Transición suave y moderna */
+    border: 1px solid transparent; /* Para efectos de hover sutiles */
+  }
+  
+  .nav-icon {
+    margin-right: 1.25rem; /* Más espacio para iconos */
+    width: 20px; /* Tamaño fijo para alineación perfecta */
+    text-align: center;
+    font-size: 1.25rem; /* Ligeramente más grande */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.3s ease;
+    flex-shrink: 0;
+  }
+  
+  .nav-text {
+    flex-grow: 1;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap; /* Fuerza el texto en una sola línea */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Elipsis si es muy largo */
+    line-height: 1.4; /* Mejor legibilidad */
+    text-align: left; /* Alineación explícita a la izquierda */
+  }
+  
+  /* --- Estados Hover y Active (MEJORADOS CON EFECTOS SUTILES) --- */
+  .nav-link:hover,
+  .nav-item.active-section > .nav-link {
+    background: linear-gradient(90deg, rgba(var(--color-primary-rgb), 0.08), rgba(var(--color-primary-rgb), 0.12)) !important;
+    color: var(--color-text-on-primary) !important;
+    border-color: rgba(var(--color-primary-rgb), 0.2);
+    transform: translateX(2px); /* Desplazamiento sutil para profundidad */
+  }
+  
+  .nav-link:hover .nav-icon {
+    transform: scale(1.1) translateX(2px);
+    color: var(--color-primary);
+  }
+  
+  .nav-link.active {
+    background: linear-gradient(135deg, var(--color-primary), rgba(var(--color-primary-rgb), 0.8)) !important;
+    color: var(--color-text-on-primary) !important;
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary);
+  }
+  
+  .nav-link.active .nav-icon {
+    transform: scale(1.15);
+    color: var(--color-text-on-primary);
+  }
+  
+  /* ==========================================================================
+     SIDEBAR EXPANDIDO (ACORDEÓN) - ESTILO SUTIL Y FLUIDO
+     ========================================================================== */
+  .nav-treeview {
+    list-style: none;
+    margin: 0.5rem 0 0; /* Más espacio inicial */
+    padding: 0;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.4s ease,
+                padding 0.4s ease; /* Transiciones más fluidas */
+    background-color: rgba(0, 0, 0, 0.12); /* Más sutil */
+    border-radius: var(--border-radius-lg);
+    opacity: 0;
+  }
+  
+  .nav-item.menu-open > .nav-treeview {
+    max-height: 400px; /* Reducido para mejor UX */
+    opacity: 1;
+    padding: 0.5rem 0;
+  }
+  
+  .nav-link .right {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-left: auto; /* Empuja a la derecha */
+    font-size: 1rem; /* Más prominente */
+    color: var(--color-text-on-primary-muted);
+    flex-shrink: 0; /* Evita que se comprima */
+    text-align: right; /* Alineación a la derecha para el chevron */
+  }
+  
+  .nav-item.menu-open > .nav-link .right {
+    transform: rotate(90deg);
+    color: var(--color-primary);
+  }
+  
+  .nav-treeview .nav-link {
+    font-size: 0.9rem; /* Jerarquía clara */
+    color: var(--color-text-on-primary-muted) !important;
+    border-radius: 0;
+    background-color: transparent !important;
+    border-left: 3px solid transparent; /* Borde más delgado */
+    padding: 0.625rem 1.25rem 0.625rem calc(3.25rem - 3px) !important; /* Alineación precisa */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .nav-treeview .nav-link:hover {
+    background-color: rgba(var(--color-primary-rgb), 0.08) !important;
+    color: var(--color-text-on-primary) !important;
+    border-left-color: rgba(var(--color-primary-rgb), 0.3);
+    transform: translateX(4px); /* Desplazamiento mayor en submenús */
+  }
+  
+  .nav-treeview .nav-link.active {
+    background-color: transparent !important;
+    color: var(--color-info) !important;
+    font-weight: 600; /* Negrita sutil */
+    border-left-color: var(--color-info);
+  }
+  
+  .nav-treeview .nav-link.active:hover {
+    color: var(--color-info) !important;
+    border-left-color: var(--color-info);
+  }
+  
+  .nav-treeview .nav-icon {
+    font-size: 1.1rem;
+    margin-right: 0.75rem; /* Menos espacio en submenús */
+  }
+  
+  .nav-treeview .nav-text {
+    text-align: left; /* Alineación izquierda en submenús */
+  }
+  
+  /* ==========================================================================
+     SIDEBAR COLAPSADO (MEJORADO CON ANIMACIONES FLUIDAS)
+     ========================================================================== */
+  .sidebar-collapse .main-sidebar {
+    width: var(--sidebar-collapsed-width);
+    overflow: visible;
+  }
+  
+  .sidebar-collapse .sidebar-menu {
+    overflow: visible;
+    padding: 1rem 0.5rem; /* Ajustado para colapsado */
+  }
+  
+  .sidebar-collapse .logo-text,
+  .sidebar-collapse .nav-text,
+  .sidebar-collapse .nav-link .right {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    margin: 0;
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                width 0.25s ease;
+  }
+  
+  .sidebar-collapse .nav-icon {
+    margin-right: 0;
+    margin-left: auto;
+    margin-right: auto; /* Centrado en colapsado */
+  }
+  
+  /* ==========================================================================
+     DISEÑO RESPONSIVO (OPTIMIZADO PARA MÓVILES MODERNOS Y CUALQUIER PANTALLA)
+     ========================================================================== */
+  /* Breakpoint para pantallas extra grandes (desktops anchos) */
+  @media (min-width: 1400px) {
+    .main-sidebar {
+      width: var(--sidebar-width); /* Mantiene el ancho estándar en pantallas muy anchas */
+    }
+  }
+  
+  /* Breakpoint para tablets y pantallas medianas */
+  @media (max-width: 992px) {
+    .main-sidebar,
+    .sidebar-collapse .main-sidebar {
+      width: var(--sidebar-collapsed-width);
+      overflow: visible;
+    }
+    .sidebar-menu {
+      overflow: visible;
+    }
+    .logo-text,
+    .nav-text,
+    .nav-link .right {
+      display: none;
+    }
+    .nav-icon {
+      margin-right: 0;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .nav-item.menu-open > .nav-treeview {
+      display: none;
+    }
+    .nav-item:hover > .nav-treeview {
+      display: block;
+    }
+    .nav-treeview {
+      z-index: 1040;
+      left: 100%;
+      width: 280px; /* Más ancho en tablet */
+    }
+    .sidebar-header {
+      padding: 0 1rem; /* Reduce padding en tablets */
+    }
+  }
+  
+  /* Breakpoint para móviles grandes */
+  @media (max-width: 768px) {
+    .main-sidebar {
+      transform: translateX(calc(-1 * var(--sidebar-collapsed-width)));
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      width: var(--sidebar-collapsed-width); /* Fuerza colapsado en móviles */
+    }
+    .sidebar-open .main-sidebar {
+      transform: translateX(0);
+      width: min(80vw, var(--sidebar-width)); /* Ancho adaptable: 80% de viewport o ancho fijo */
+    }
+    .nav-item:hover > .nav-treeview {
+      display: none; /* Oculto en mobile para evitar superposiciones */
+    }
+    .nav-treeview {
+      left: 100%;
+      width: calc(100vw - var(--sidebar-collapsed-width)); /* Full-width en mobile */
+      border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+    }
+    .sidebar-header {
+      padding: 0 1rem;
+    }
+    .sidebar-menu {
+      padding: 0.75rem; /* Reduce padding en móviles */
+    }
+    .nav-link {
+      padding: 0.75rem 1rem; /* Padding más compacto para móviles */
+      font-size: 0.9rem; /* Texto más pequeño */
+      justify-content: flex-start; /* Alineación izquierda en móviles */
+    }
+    .nav-icon {
+      font-size: 1.2rem; /* Iconos un poco más grandes para touch */
+      margin-right: 0.75rem; /* Espacio reducido pero alineado */
+    }
+    .nav-text {
+      text-align: left; /* Fuerza izquierda en móviles */
+    }
+  }
+  
+  /* Breakpoint para móviles pequeños (extra responsive) */
+  @media (max-width: 480px) {
+    .sidebar-open .main-sidebar {
+      width: 100vw; /* Full screen en móviles muy pequeños */
+    }
+    .nav-treeview {
+      width: 100vw;
+      left: 0;
+      top: 100%; /* Submenús debajo en lugar de al lado para evitar overflow */
+      border-radius: var(--border-radius-lg)  var(--border-radius-lg) 0 0;
+    }
+    .content-wrapper {
+      padding: 0.5rem; /* Padding mínimo en contenido */
+    }
+    .nav-link {
+      padding: 0.625rem 0.875rem; /* Aún más compacto */
+      justify-content: flex-start;
+    }
+    .nav-text {
+      font-size: 0.85rem; /* Más pequeño para espacio */
+    }
+  }
+  
+  /* Breakpoint para pantallas muy anchas o landscape en móviles */
+  @media (max-height: 500px) {
+    .sidebar-menu {
+      overflow-y: auto; /* Asegura scroll vertical en vistas landscape */
+      max-height: calc(100vh - var(--header-height));
+    }
+    .nav-link {
+      padding: 0.5rem; /* Padding reducido en alturas bajas */
+      justify-content: flex-start;
+    }
+    .nav-text {
+      white-space: normal; /* Permite wrap en landscape si es necesario */
+    }
+  }

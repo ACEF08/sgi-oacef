@@ -1,0 +1,2045 @@
+/* TupaStyles.module.css - VERSIÓN COMPLETA CORREGIDA PARA IMPRESIÓN */
+/* Estilos encapsulados para el componente TUPA utilizando CSS Modules. */
+/* Se han aislado todos los estilos para evitar conflictos globales. */
+/* Se agregan reglas específicas para impresión: ocultar UI, formato A4, sin zoom, numeración de páginas. */
+/* Fondo blanco forzado para todos los campos de entrada. */
+/* Anchos al 100% para textareas en celdas de observación. */
+
+.tupaContainer {
+  font-family: 'Arial', sans-serif;
+  font-size: 10pt;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #ffffff;
+  overflow: visible;
+  position: relative;
+}
+
+/* Estilos para modo nuevo */
+.form-new input:not([disabled]),
+.form-new textarea:not([disabled]),
+.form-new select:not([disabled]) {
+  background-color: #ffffe0 !important;
+  border-color: #007bff !important;
+  cursor: text !important;
+}
+
+/* Estilos para modo edición */
+.edit-mode input:not([disabled]),
+.edit-mode textarea:not([disabled]),
+.edit-mode select:not([disabled]) {
+  background-color: #f8f9fa !important;
+  border-color: #28a745 !important;
+}
+
+/* Inputs siempre editables cuando no están deshabilitados */
+input:not([disabled]),
+textarea:not([disabled]),
+select:not([disabled]) {
+  background-color: white !important;
+  cursor: text !important;
+}
+
+/* Panel flotante de controles */
+.floatingControlsPanel {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.98);
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  border: 1px solid #e1e5e9;
+  backdrop-filter: blur(10px);
+  min-width: 60px;
+  max-width: 300px;
+  transition: all 0.3s ease;
+}
+
+/* Botones flotantes */
+.floatingButton {
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  margin: 5px 0;
+}
+
+.floatingButton:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+
+.floatingButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Variantes de botones */
+.saveBtn {
+  background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.draftBtn {
+  background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+.printBtn {
+  background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+.pdfBtn {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.newBtn {
+  background: linear-gradient(135deg, #6f42c1 0%, #5a2d9c 100%);
+  box-shadow: 0 4px 12px rgba(111, 66, 193, 0.3);
+}
+
+.editBtn {
+  background: linear-gradient(135deg, #20c997 0%, #17a589 100%);
+  box-shadow: 0 4px 12px rgba(32, 201, 151, 0.3);
+}
+
+.cancelBtn {
+  background: linear-gradient(135deg, #6c757d 0%, #545b62 100%);
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.anularBtn {
+  background: linear-gradient(135deg, #fd7e14 0%, #e8590c 100%);
+  box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+}
+
+.searchToggleBtn {
+  background: linear-gradient(135deg, #6610f2 0%, #520dc2 100%);
+  box-shadow: 0 4px 12px rgba(102, 16, 242, 0.3);
+  position: absolute;
+  top: 15px;
+  right: 77px;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+}
+
+/* Controles de zoom flotantes */
+.zoomControlsFloating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(248, 249, 250, 0.9);
+  border-radius: 10px;
+  border: 1px solid #dee2e6;
+}
+
+.zoomButtonsFloating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zoomButtonsFloating button {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #dee2e6;
+  background: white;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoomButtonsFloating button:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.zoomPercentage {
+  font-size: 12px;
+  font-weight: bold;
+  color: #495057;
+  min-width: 50px;
+  text-align: center;
+}
+
+.resetZoomBtn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dee2e6;
+  background: white;
+  border-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resetZoomBtn:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+  transform: rotate(90deg);
+}
+
+/* Panel de búsqueda */
+.searchPanel {
+  position: fixed;
+  top: 50%;
+  right: 90px;
+  transform: translateY(-50%);
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  width: 300px;
+  max-height: 80vh;
+  overflow-y: auto;
+  display: none;
+  border: 1px solid #dee2e6;
+}
+
+.searchPanelOpen {
+  display: block;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+.searchPanelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 10px;
+}
+
+.searchPanelHeader h4 {
+  margin: 0;
+  color: #495057;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.closeSearchBtn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #6c757d;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.closeSearchBtn:hover {
+  background: #f8f9fa;
+  color: #dc3545;
+}
+
+.searchOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.radioLabel input {
+  margin-right: 5px;
+}
+
+.searchInputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.searchInput {
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+  background: white !important;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* Botones de acción flotantes */
+.actionButtonsFloating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Iconos giratorios para loading */
+.spinIcon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Contenedor del formato que recibe el zoom */
+.tupaZoomContainer {
+  transform-origin: center top;
+  transition: transform 0.3s ease;
+  width: fit-content;
+  max-width: none;
+  background: white;
+  position: relative;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* Contenedor del contenido del formulario - ESTE ES EL QUE SE IMPRIME */
+.tupaContent {
+  width: 100%;
+  max-width: 1000px;
+  background: white;
+  position: relative;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* IMPORTANTE: Clase para ocultar elementos en impresión */
+.noPrint {
+  /* Solo se usa en JSX, no necesita estilos aquí */
+}
+
+/* Encabezado del formato */
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0px;
+  page-break-inside: avoid;
+  border: 0px solid #000;
+  padding: 0px;
+  background: white;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Contenedor del logo */
+.logoContainer {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headerLeft .logoPlaceholder {
+  width: 100px;
+  height: 80px;
+  border: 0px dashed #ccc;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  font-size: 10pt;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.headerText {
+  text-align: right;
+  font-size: 7pt;
+  font-weight: bold;
+  flex: 1;
+  line-height: 1.2;
+  margin: 0;
+  padding-top: 0;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  align-items: center;
+}
+
+.headerText.left {
+  text-align: left;
+}
+
+/* Tablas del formato */
+.formTable {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+  font-size: 10pt;
+  background: white;
+  page-break-inside: auto;
+  border: 1px solid #000;
+}
+
+.formTable td {
+  border: 1px solid #000;
+  padding: 4px 3px;
+  vertical-align: middle;
+  word-break: break-word;
+  white-space: normal;
+  background: white;
+  height: auto;
+  min-height: 25px;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.formTable .sectionTitle {
+  font-weight: bold;
+  background-color: #f8f9fa;
+  text-align: left;
+  font-size: 10px;
+  vertical-align: middle;
+  padding: 8px 4px;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.formTable .labelCell {
+  font-weight: bold;
+  background-color: #e9ecef;
+  font-size: 9px;
+  vertical-align: middle;
+  text-align: left;
+  padding: 4px 3px;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Tamaño fijo para columnas de checkboxes */
+.formTable td.center {
+  min-width: 40px;
+  text-align: center;
+  padding: 4px 2px !important;
+  vertical-align: middle !important;
+}
+
+/* Título principal */
+.title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 12pt;
+  margin: 0px 0;
+  padding: 4px;
+  background: #f8f9fa;
+  border: 1px solid #000;
+  page-break-after: avoid;
+  width: 100%;
+  box-sizing: border-box;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.codigoTitle {
+  color: #007bff;
+  font-weight: bold;
+}
+
+/* Inputs y controles - Fondo blanco forzado */
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #ced4da;
+  border-radius: 2px;
+  padding: 3px 4px;
+  font-size: 9pt;
+  background: white !important; /* Fondo blanco forzado para todos los campos */
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  margin: 0;
+  height: auto;
+  min-height: 22px;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+  resize: none;
+  overflow: hidden;
+}
+
+input[type="text"]:enabled,
+input[type="email"]:enabled,
+textarea:enabled,
+select:enabled {
+  cursor: text !important;
+  background-color: white !important;
+}
+
+input[type="text"].longText,
+input[type="email"].longText {
+  height: auto;
+  min-height: 22px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  display: block;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus,
+select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.1);
+  outline: none;
+}
+
+/* Celdas de observación - Ancho 100% para textareas */
+.observationCell {
+  position: relative;
+  padding: 1px !important;
+  vertical-align: top !important;
+  width: 100%; /* Ancho completo de la celda */
+}
+
+.observationCell textarea {
+  background: white !important;
+  border: 1px solid #ced4da;
+  width: 100% !important; /* Ancho 100% forzado */
+  min-height: 50px;
+  max-height: none;
+  resize: none;
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+  font-size: 8pt;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+  padding: 2px 3px;
+}
+
+.observationCell textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.1);
+}
+
+/* Checkboxes personalizados */
+.checkboxGroup {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.checkboxGroup label {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  cursor: pointer;
+  font-size: 9pt;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+input[type="checkbox"] {
+  display: none;
+}
+
+.customCheckbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #000;
+  border-radius: 0;
+  display: block;
+  position: relative;
+  margin: 0 auto;
+  background: white;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.customCheckbox.checked::before {
+  content: "🗙";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  color: #000;
+  font-weight: bold;
+}
+
+/* CHECKBOXES PARA IMPRESIÓN - NUEVOS ESTILOS */
+.printCheckbox {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #000;
+  text-align: center;
+  line-height: 10px;
+  font-size: 12px;
+  vertical-align: middle;
+  margin-right: 4px;
+  background: white;
+  position: relative;
+}
+
+.printCheckbox.checked::after {
+  content: "✓";
+  font-weight: bold;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hiddenCheckbox {
+  display: none !important;
+}
+
+/* Para alinear checkboxes en tablas */
+.center .printCheckbox {
+  margin: 0 auto;
+  display: block;
+}
+
+/* Líneas de firma */
+.signatureLine {
+  border-bottom: 1px solid #000;
+  width: 100%;
+  margin-bottom: 3px;
+  height: 1px;
+}
+
+/* Bordes de error */
+.errorBorder {
+  border: 2px solid #dc3545 !important;
+  background-color: #fff5f5 !important;
+  animation: pulseError 0.5s ease-in-out;
+}
+
+.errorField {
+  border: 2px solid #dc3545 !important;
+  background-color: #ffe6e6 !important;
+}
+
+.errorFieldPrint {
+  border: 2px solid #dc3545 !important;
+  background-color: #ffe6e6 !important;
+}
+
+@keyframes pulseError {
+  0%, 100% { border-color: #dc3545; }
+  50% { border-color: #ff6b6b; }
+}
+
+.errorMessagePrint {
+  color: #dc3545;
+  font-size: 8pt;
+  font-style: italic;
+  margin-top: 2px;
+  display: block;
+}
+
+.errorHighlight {
+  animation: highlightError 2s ease-in-out;
+}
+
+@keyframes highlightError {
+  0%, 100% { background-color: #ffe6e6; }
+  50% { background-color: #ffcccc; }
+}
+
+/* Sección de notas */
+.noteSection {
+  padding: 8px;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 2px;
+  font-size: 8pt;
+  margin-top: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Botones */
+.tupaButtonPrimary {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tupaButtonPrimary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+  transform: translateY(-1px);
+}
+
+.tupaButtonSecondary {
+  background: linear-gradient(135deg, #6c757d 0%, #545b62 100%);
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tupaButtonSecondary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #545b62 0%, #3d4348 100%);
+  transform: translateY(-1px);
+}
+
+.tupaButtonDanger {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tupaButtonDanger:hover:not(:disabled) {
+  background: linear-gradient(135deg, #c82333 0%, #a71e2a 100%);
+  transform: translateY(-1px);
+}
+
+.tupaButtonWarning {
+  background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+  color: #212529;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tupaButtonWarning:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e0a800 0%, #c69500 100%);
+  transform: translateY(-1px);
+}
+
+/* Estados deshabilitados de botones */
+.tupaButtonPrimary:disabled,
+.tupaButtonSecondary:disabled,
+.tupaButtonDanger:disabled,
+.tupaButtonWarning:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Configuración de página para impresión A4 con márgenes correctos */
+@page {
+  margin: 1.5cm 1.5cm 2.5cm 1.5cm !important;
+  size: A4 portrait;
+}
+
+/* REGLAS ESPECÍFICAS PARA IMPRESIÓN */
+@media print {
+  /* Ocultar todo excepto el contenido de impresión */
+  body * {
+    visibility: hidden;
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Mostrar solo el contenido específico */
+  .tupaContent,
+  .tupaContent * {
+    visibility: visible !important;
+  }
+  
+  /* Posicionar el contenido en la página */
+  .tupaContent {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    background: white !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  
+  /* Ocultar elementos no deseados */
+  .floatingControlsPanel,
+  .searchPanel,
+  .floatingButton,
+  .zoomControlsFloating,
+  .actionButtonsFloating,
+  .autoSaveIndicator,
+  .loadingOverlay,
+  .validationProgress,
+  .Toastify,
+  .swal2-container,
+  .noPrint {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  
+  /* SOLUCIÓN DEFINITIVA PARA CHECKBOXES EN IMPRESIÓN */
+  /* Ocultar checkbox original pero mantener funcionalidad */
+  input[type="checkbox"] {
+    opacity: 0;
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    z-index: 1;
+  }
+  
+  /* Ocultar completamente el customCheckbox original en impresión */
+  .customCheckbox {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  
+  /* Mostrar solo printCheckbox en impresión */
+  .printCheckbox {
+    display: inline-block !important;
+    visibility: visible !important;
+    width: 14px !important;
+    height: 14px !important;
+    border: 2px solid #000 !important;
+    text-align: center !important;
+    line-height: 10px !important;
+    font-size: 12px !important;
+    vertical-align: middle !important;
+    margin-right: 4px !important;
+    background: white !important;
+    position: relative !important;
+  }
+  
+  /* Checkbox marcado */
+  .printCheckbox.checked::after {
+    content: "✓" !important;
+    font-weight: bold !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  
+  /* Para checkboxes en tablas de verificación */
+  .center .printCheckbox {
+    margin: 0 auto !important;
+    display: block !important;
+  }
+  
+  /* Para checkboxes en modo edición que no deben verse en impresión */
+  .edit-mode input[type="checkbox"] {
+    display: none !important;
+  }
+  
+  /* PREVENIR REPETICIÓN DE ENCABEZADO EN CADA PÁGINA */
+  /* Solo mostrar el primer encabezado */
+  .headerRow {
+    display: block !important;
+    page-break-before: avoid !important;
+    page-break-after: avoid !important;
+  }
+  
+  /* Ocultar encabezados duplicados */
+  .headerRow + .headerRow {
+    display: none !important;
+  }
+  
+  /* Asegurar que el logo no se repita */
+  .logoContainer {
+    page-break-inside: avoid !important;
+  }
+  
+  /* OBSERVACIONES CON FORMATO CORRECTO (saltos de línea) */
+  .observationCell textarea {
+    white-space: pre-line !important;
+    line-height: 1.3 !important;
+    font-family: 'Arial', sans-serif !important;
+    font-size: 9pt !important;
+    padding: 2px 3px !important;
+    border: 1px solid #000 !important;
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Para el texto automático de 3.1.4 */
+  textarea[value*="ÁREA DE DISPENSACIÓN"] {
+    white-space: pre-line !important;
+  }
+  
+  /* NUMERACIÓN DE PÁGINAS */
+  .page-number {
+    position: fixed !important;
+    bottom: 15px !important;
+    right: 25px !important;
+    font-size: 10pt !important;
+    color: #666 !important;
+    font-family: 'Arial', sans-serif !important;
+    z-index: 10000 !important;
+  }
+  
+  /* CORREGIR MÁRGENES A4 ESPECÍFICOS */
+  @page {
+    margin: 0.5cm !important;
+    size: A4 portrait;
+  }
+  
+  /* Primera página con margen superior ligeramente mayor */
+  @page :first {
+    margin-top: 1cm !important;
+  }
+  
+  /* PREVENIR DESBORDAMIENTO EN CELDAS */
+  .formTable td {
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto !important;
+    padding: 3px 4px !important;
+  }
+  
+  /* Ajuste especial para celdas largas */
+  .wrapText {
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+  }
+  
+  /* MEJORAR VISIBILIDAD DE BORDES EN IMPRESIÓN */
+  .formTable,
+  .formTable td,
+  .formTable th {
+    border-color: #000 !important;
+    border-style: solid !important;
+    border-width: 1px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Bordes más oscuros para cabeceras */
+  .sectionTitle,
+  .labelCell {
+    border-color: #000 !important;
+    background-color: #f0f0f0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* CORRECCIÓN PARA CAMPOS DE FIRMA Y FECHA */
+  input[type="text"][style*="border-bottom"] {
+    border-bottom: 1px solid #000 !important;
+    background: transparent !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  .signatureLine {
+    border-bottom: 1px solid #000 !important;
+    visibility: visible !important;
+    width: 80% !important;
+    margin: 5px auto !important;
+  }
+  
+  /* PREVENIR QUE EL CONTENIDO SE SALGA DE LA PÁGINA A4 */
+  .tupaContent {
+    width: 794px !important; /* 21cm en pixels a 96 DPI */
+    max-width: 794px !important;
+    min-height: 1123px !important; /* 29.7cm en pixels */
+    margin: 0 auto !important;
+    padding: 20px 15px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  
+  .tupaContainer {
+    width: 794px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  
+  /* SOLUCIÓN PARA EL PROBLEMA DEL ZOOM EN IMPRESIÓN */
+  body {
+    zoom: 1 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  .tupaZoomContainer {
+    transform: none !important;
+    scale: 1 !important;
+    zoom: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  
+  #print-content {
+    transform: none !important;
+    scale: 1 !important;
+    zoom: 1 !important;
+  }
+  
+  /* CORRECCIÓN ESPECÍFICA PARA LA TABLA DE VERIFICACIÓN 3.1 y 3.2 */
+  /* Asegurar que los checkboxes en 3.1 y 3.2 se vean correctamente */
+  .formTable:nth-of-type(5) .center, /* Tabla 3.1 */
+  .formTable:nth-of-type(6) .center  /* Tabla 3.2 */
+  {
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+  
+  /* Espacio entre items en verificación */
+  .formTable:nth-of-type(5) tr,
+  .formTable:nth-of-type(6) tr {
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+  
+  /* CONTROL DE SALTO DE PÁGINA PARA SECCIONES */
+  .page-break-control {
+    page-break-inside: avoid !important;
+  }
+  
+  /* Forzar salto antes de secciones importantes */
+  .formTable:nth-of-type(1), /* Información del expediente */
+  .formTable:nth-of-type(2), /* Procedimientos */
+  .formTable:nth-of-type(3), /* Clasificaciones */
+  .formTable:nth-of-type(4), /* Datos profesionales */
+  .formTable:nth-of-type(5), /* Verificación 3.1 */
+  .formTable:nth-of-type(6), /* Evaluación 3.2 */
+  .formTable:nth-of-type(7)  /* Resultado evaluación */
+  {
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+  
+  /* ESTILO PARA MODO IMPRESIÓN MEJORADO */
+  /* Mejor contraste para texto */
+  * {
+    color: #000 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* Mejorar legibilidad */
+  .formTable {
+    font-size: 10pt !important;
+    line-height: 1.3 !important;
+  }
+  
+  /* Asegurar que inputs no tengan fondo */
+  input, textarea, select {
+    background: transparent !important;
+    border: 1px solid #000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Campos de entrada visibles */
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    border: 1px solid #000 !important;
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+  }
+  
+  /* Tablas con bordes visibles */
+  .formTable {
+    border: 1px solid #000 !important;
+    background: white !important;
+  }
+  
+  .formTable td,
+  .formTable th {
+    border: 1px solid #000 !important;
+    background: white !important;
+  }
+  
+  /* Evitar saltos de página en medio de elementos importantes */
+  .formTable,
+  tr {
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+  
+  /* Control de márgenes para impresión */
+  @page {
+    margin: 0.5cm !important;
+  }
+  
+  /* Textareas y observaciones */
+  .observationCell textarea {
+    border: 1px solid #000 !important;
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Mostrar errores en impresión */
+  .errorBorder,
+  .errorField,
+  .errorFieldPrint {
+    border: 2px solid #dc3545 !important;
+    background-color: #ffe6e6 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Forzar fondo blanco en todo */
+  .tupaContainer,
+  .tupaZoomContainer,
+  .tupaContent,
+  .formTable,
+  .formTable td,
+  .formTable th,
+  .sectionTitle,
+  .labelCell {
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Eliminar efectos de hover y focus */
+  input:focus, textarea:focus, select:focus {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  
+  /* Ocultar cursor y elementos interactivos */
+  input, textarea, select {
+    cursor: default !important;
+    pointer-events: none !important;
+  }
+  
+  /* Mostrar líneas de firma */
+  .signatureLine {
+    border-bottom: 1px solid #000 !important;
+    visibility: visible !important;
+  }
+}
+
+/* Checkboxes para impresión */
+@media print {
+  input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #000;
+    border-radius: 2px;
+    position: relative;
+  }
+  
+  input[type="checkbox"]:checked::before {
+    content: "✓";
+    position: absolute;
+    left: 1px;
+    top: -3px;
+    font-size: 14px;
+    font-weight: bold;
+    color: black;
+  }
+}
+
+/* Clases para control de visualización */
+.no-screen {
+  display: none;
+}
+
+@media print {
+  .no-screen {
+    display: block;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Ajustes específicos para tamaño A4 */
+@media print and (width: 21cm) and (height: 29.7cm) {
+  body {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  #print-content {
+    width: 100% !important;
+    max-width: 794px !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tupaContainer {
+    padding: 10px;
+    overflow: visible;
+    font-size: 9pt;
+  }
+
+  .tupaZoomContainer {
+    transform: none !important;
+    width: 100%;
+  }
+
+  .floatingControlsPanel {
+    top: auto;
+    bottom: 20px;
+    right: 20px;
+    transform: none;
+    flex-direction: row;
+    max-width: calc(100% - 40px);
+    min-width: auto;
+    padding: 10px;
+  }
+
+  .actionButtonsFloating {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .floatingButton {
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+    margin: 0 2px;
+  }
+
+  .zoomControlsFloating {
+    flex-direction: row;
+    padding: 8px;
+    margin-right: 10px;
+  }
+
+  .zoomButtonsFloating {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .zoomButtonsFloating button {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .resetZoomBtn {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+
+  .searchPanel {
+    right: 80px;
+    width: 280px;
+    max-height: 70vh;
+  }
+
+  .searchToggleBtn {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-bottom: 10px;
+  }
+
+  .headerRow {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    padding: 0px;
+  }
+
+  .headerText {
+    text-align: center;
+    font-size: 8pt;
+    word-break: break-word;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .formTable {
+    font-size: 9pt;
+  }
+
+  .formTable td {
+    padding: 3px 2px;
+    font-size: 8pt;
+    word-break: break-word;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .formTable td.center {
+    min-width: 35px;
+  }
+
+  .title {
+    font-size: 11pt;
+    padding: 6px;
+    word-break: break-word;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    font-size: 8pt;
+    padding: 2px 3px;
+    word-break: break-word;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .observationCell textarea {
+    font-size: 7pt;
+    min-height: 40px;
+    max-height: none;
+    resize: none;
+    overflow: hidden;
+    width: 100% !important; /* Asegurar 100% en responsive */
+  }
+
+  .checkboxGroup label {
+    font-size: 8pt;
+    word-break: break-word;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .draftsList {
+    max-height: 200px;
+    overflow-y: auto;
+  }
+}
+
+/* Utilidades */
+.textUppercase {
+  text-transform: uppercase;
+}
+
+.bgWhite {
+  background: white !important;
+}
+
+.mt3 {
+  margin-top: 1rem;
+}
+
+.mb3 {
+  margin-bottom: 1rem;
+}
+
+.center {
+  text-align: center;
+}
+
+.left {
+  text-align: left;
+}
+
+.right {
+  text-align: right;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.noBorder {
+  border: none !important;
+}
+
+tr.noBorder td,
+tr.noBorder th {
+  border: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.improvedSection {
+  margin-bottom: 5px;
+}
+
+.improvedHeader {
+  background: #e9ecef !important;
+}
+
+.loadingIndicator {
+  color: #007bff;
+  font-style: italic;
+  font-size: 8pt;
+  display: inline-block;
+  margin-left: 5px;
+}
+
+/* Tablas internas */
+.innerTable {
+  margin: 0 !important;
+}
+
+.innerTable td {
+  padding: 2px 3px !important;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Asegurar que inputs no se desborden */
+input, select, textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Indicador de auto-guardado */
+.autoSaveIndicator {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #28a745;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(40,167,69,0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Overlay de carga */
+.loadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.loadingSpinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mensaje de sin permisos */
+.noPermissionMessage {
+  text-align: center;
+  padding: 60px 40px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px solid #dee2e6;
+  margin: 20px 0;
+}
+
+.noPermissionMessage h2 {
+  color: #dc3545;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.noPermissionMessage p {
+  color: #6c757d;
+  margin-bottom: 15px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Banner de anulación */
+.anuladoBanner {
+  background-color: #dc3545;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 16px;
+  border: 2px solid #c82333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.anuladoInfo {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 4px;
+  border-left: 4px solid #dc3545;
+  font-size: 14px;
+}
+
+.anuladoInfo strong {
+  color: #721c24;
+}
+
+/* Lista de borradores */
+.draftsList {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.draftsList h5 {
+  margin-top: 0;
+  color: #495057;
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.draftsGrid {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.draftItem {
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.draftItem:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-color: #adb5bd;
+}
+
+.draftInfo {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-right: 10px;
+}
+
+.draftInfo strong {
+  color: #495057;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Clase para wrap-text */
+.wrapText {
+  word-break: break-word !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  overflow: hidden !important;
+}
+
+/* Auto-resize para textareas */
+.autoResizeTextarea {
+  overflow: hidden !important;
+  resize: none !important;
+  min-height: 20px !important;
+  max-height: none !important;
+  line-height: 1.3 !important;
+  padding: 2px 3px !important;
+  box-sizing: border-box !important;
+  width: 100% !important; /* Ancho 100% */
+}
+
+/* Asegurar expansión de celdas de observación */
+.observationCell {
+  vertical-align: top !important;
+  height: auto !important;
+  min-height: 50px !important;
+}
+
+.observationCell td {
+  vertical-align: top !important;
+  padding: 1px !important;
+}
+
+/* Evitar encogimiento en labels de checkboxes */
+.checkboxLabelLarge {
+  display: flex !important;
+  align-items: flex-start !important;
+  flex-wrap: wrap !important;
+  min-height: 20px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.checkboxText {
+  flex: 1 !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.2 !important;
+}
+
+/* Indicador de progreso de validación */
+.validationProgress {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.progressBar {
+  flex: 1;
+  height: 10px;
+  background: #e9ecef;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.progressText {
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+  min-width: 120px;
+}
+
+/* Encabezado y pie de página para impresión */
+.printHeader, .printFooter {
+  display: none;
+}
+
+/* División de secciones */
+.sectionDivider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #dee2e6, transparent);
+  margin: 15px 0;
+}
+
+.pageBreak {
+  page-break-before: always;
+  height: 0;
+}
+
+/* Mejoras visuales */
+.formTable tr:hover td {
+  background-color: #f8f9fa !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1) !important;
+}
+
+/* Estilos para campos requeridos en modo validación */
+.required-field:after {
+  content: " *";
+  color: #dc3545;
+}
+
+/* Animación suave para cambios */
+.formTable td, input, textarea, select {
+  transition: all 0.2s ease;
+}
+
+/* Mejoras en la legibilidad */
+.formTable .sectionTitle {
+  letter-spacing: 0.5px;
+}
+
+.formTable .labelCell {
+  letter-spacing: 0.3px;
+}
+
+/* Espaciado mejorado */
+.formTable td {
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+
+/* CLASES ESPECÍFICAS PARA IMPRESIÓN */
+@media print {
+  /* Clase para elementos que NO deben imprimirse */
+  .noPrint {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+  }
+  
+  /* Asegurar que el contenido de impresión ocupe toda la página */
+  #print-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    zoom: 1 !important;
+  }
+  
+  /* Eliminar zoom y transformaciones */
+  .tupaZoomContainer {
+    transform: none !important;
+    zoom: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  /* Asegurar fondo blanco en todo */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: white !important;
+  }
+  
+  /* Forzar bordes negros en tablas */
+  table, td, th {
+    border-color: black !important;
+  }
+  
+  /* Mostrar checkboxes marcados correctamente */
+  input[type="checkbox"]:checked {
+    background: black !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Eliminar efectos de hover y focus en impresión */
+  input:focus, textarea:focus, select:focus {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  
+  /* Ocultar cursor y elementos interactivos */
+  input, textarea, select {
+    cursor: default !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Estilos para impresión */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .tupaContainer {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    zoom: 1 !important;
+  }
+  
+  .tupaContent {
+    width: 794px !important;
+    max-width: 794px !important;
+    margin: 0 auto !important;
+    padding: 15px !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  
+  .formTable {
+    page-break-inside: avoid !important;
+    border: 1px solid #000 !important;
+  }
+  
+  input[type="checkbox"]:checked {
+    background-color: black !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Numeración de páginas */
+  .page-number {
+    position: fixed;
+    bottom: 10px;
+    right: 20px;
+    font-size: 10pt;
+    color: #666;
+  }
+  
+  .page-break-control {
+    page-break-inside: avoid;
+  }
+  
+  .page-break {
+    page-break-before: always;
+    height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  
+  @page {
+    margin: 0.5cm !important;
+    size: A4 portrait;
+  }
+}
+
+/* =========================================== */
+/* CORRECCIONES FINALES ESPECÍFICAS */
+/* =========================================== */
+
+/* CORRECCIÓN DEFINITIVA: Prevenir que el encabezado se repita en cada página */
+@media print {
+  /* Solo mostrar el primer headerRow */
+  .headerRow:first-of-type {
+    display: flex !important;
+  }
+  
+  .headerRow:not(:first-of-type) {
+    display: none !important;
+  }
+  
+  /* Asegurar que el contenido comience después del encabezado */
+  #print-content > .headerRow:first-of-type {
+    margin-bottom: 20px !important;
+  }
+}
+
+/* CORRECCIÓN DEFINITIVA: Checkboxes sin duplicación */
+@media print {
+  /* Ocultar checkboxes originales pero mantener espacio */
+  input[type="checkbox"] {
+    display: none !important;
+  }
+  
+  /* Mostrar solo printCheckbox */
+  .printCheckbox {
+    display: inline-block !important;
+    visibility: visible !important;
+  }
+  
+  /* Para celdas centradas en tablas */
+  .center .printCheckbox {
+    display: block !important;
+    margin: 0 auto !important;
+  }
+  
+  /* Asegurar que no haya checkboxes duplicados */
+  .customCheckbox {
+    display: none !important;
+  }
+}
+
+/* CORRECCIÓN DEFINITIVA: Observaciones con formato correcto */
+@media print {
+  .observationCell textarea,
+  textarea.autoResizeTextarea {
+    white-space: pre-line !important;
+    line-height: 1.3 !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 9pt !important;
+  }
+  
+  /* Para listas con check (✓) */
+  textarea[value*="✓"] {
+    white-space: pre-line !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* CORRECCIÓN DEFINITIVA: Dimensiones exactas A4 */
+@media print {
+  body, .tupaContainer, .tupaContent {
+    width: 794px !important; /* 21cm a 96 DPI */
+    min-height: 1123px !important; /* 29.7cm a 96 DPI */
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* CORRECCIÓN DEFINITIVA: Para checkboxes en secciones 3.1 y 3.2 */
+@media print {
+  /* Tabla 3.1 (verificación) */
+  .formTable:nth-of-type(5) td.center {
+    text-align: center !important;
+    vertical-align: middle !important;
+    width: 40px !important;
+  }
+  
+  /* Tabla 3.2 (evaluación) */
+  .formTable:nth-of-type(6) td.center {
+    text-align: center !important;
+    vertical-align: middle !important;
+    width: 40px !important;
+  }
+  
+  /* Asegurar que los printCheckbox se vean */
+  .formTable:nth-of-type(5) .printCheckbox,
+  .formTable:nth-of-type(6) .printCheckbox {
+    display: block !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* Clase especial para numeración de páginas tipo "1/3" */
+.page-number-format::before {
+  content: "Página ";
+}
+
+.page-number-format::after {
+  content: " de " attr(data-total);
+}

@@ -1,0 +1,737 @@
+/* RegistroExpedientes.css - Versión Optimizada con Variables Globales de App.css */
+.form-container { 
+    padding: 2rem; 
+    background-color: var(--color-bg-page); 
+    min-height: 100vh;
+}
+
+.form-card.modern { 
+    background-color: var(--color-bg-content); 
+    border-radius: var(--border-radius-lg); 
+    box-shadow: var(--shadow-lg); 
+    border: 1px solid var(--color-border); 
+    overflow: hidden; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.form-card-header { 
+    display: flex; 
+    align-items: center; 
+    gap: 1.25rem; 
+    padding: 1.5rem 2.5rem; 
+    background: var(--gradient-header); 
+    color: var(--color-text-on-primary); 
+}
+
+.form-card-icon { 
+    font-size: 1.5rem; 
+}
+
+.form-card-title { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    color: var(--color-text-on-primary) !important; 
+    background: none !important; 
+    -webkit-text-fill-color: var(--color-text-on-primary) !important; 
+}
+
+.progress-bar-container { 
+    height: 6px; 
+    background-color: var(--color-bg-content-alt); 
+}
+
+.progress-bar-fill { 
+    height: 100%; 
+    background-color: var(--color-primary); 
+    transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1); 
+    border-radius: 0 3px 3px 0; 
+}
+
+.form-stepper { 
+    display: flex; 
+    padding: 0.75rem; 
+    gap: 0.75rem; 
+    background-color: var(--color-bg-content-alt); 
+    border-bottom: 1px solid var(--color-border); 
+}
+
+.nav-tab {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    background: transparent;
+    border: none;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: var(--transition-speed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    position: relative;
+}
+
+.nav-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-primary);
+    transition: var(--transition-speed);
+    transform: translateX(-50%);
+}
+
+.nav-tab:hover { 
+    background-color: var(--color-bg-page); 
+    color: var(--color-primary); 
+}
+
+.nav-tab.active { 
+    color: var(--color-text-on-primary); 
+    background-color: var(--color-primary); 
+    box-shadow: 0 4px 15px rgba(var(--color-primary-rgb), 0.3); 
+    transform: translateY(-2px); 
+}
+
+.nav-tab.active::after {
+    width: 100%;
+}
+
+.form-card-body { 
+    padding: 2.5rem 3rem; 
+}
+
+.form-section { 
+    animation: fadeIn 0.5s ease; 
+    margin-bottom: 2rem; 
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(15px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+.form-grid { 
+    display: flex; 
+    flex-wrap: wrap; 
+    margin: 0 -1rem; 
+}
+
+.form-col-1, .form-col-2, .form-col-3, .form-col-4, .form-col-5, .form-col-6, .form-col-7, .form-col-8, .form-col-9, .form-col-10, .form-col-11, .form-col-12 { 
+    padding: 0 1rem; 
+    box-sizing: border-box; 
+    margin-bottom: 1.5rem; 
+}
+
+.form-col-1 { flex: 0 0 8.33333%; } 
+.form-col-2 { flex: 0 0 16.66667%; } 
+.form-col-3 { flex: 0 0 25%; } 
+.form-col-4 { flex: 0 0 33.33333%; } 
+.form-col-5 { flex: 0 0 41.66667%; } 
+.form-col-6 { flex: 0 0 50%; } 
+.form-col-7 { flex: 0 0 58.33333%; } 
+.form-col-8 { flex: 0 0 66.66667%; } 
+.form-col-9 { flex: 0 0 75%; } 
+.form-col-10 { flex: 0 0 83.33333%; } 
+.form-col-11 { flex: 0 0 91.66667%; } 
+.form-col-12 { flex: 0 0 100%; }
+
+.form-section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 2rem 0 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-primary) !important;
+    display: flex;
+    align-items: center;
+}
+
+.form-section-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 1.2rem;
+    background-color: var(--color-primary);
+    margin-right: 0.75rem;
+    border-radius: var(--border-radius-sm);
+}
+
+.form-section-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1.5rem 0 1rem;
+    color: var(--color-text-secondary);
+    border-bottom: 1px dashed var(--color-border);
+    padding-bottom: 0.5rem;
+}
+
+.form-group.floating { 
+    position: relative; 
+    margin-bottom: 1.5rem; 
+}
+
+.form-group.floating input, 
+.form-group.floating textarea, 
+.date-picker-input, 
+.react-select__control {
+    width: 100%;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    border-bottom: 2px solid var(--color-border) !important;
+    font-size: 1rem;
+    color: var(--color-text-primary);
+    transition: var(--transition-speed);
+    padding: 0.9rem 0.1rem;
+}
+
+.form-group.floating input:focus, 
+.form-group.floating textarea:focus, 
+.date-picker-input:focus, 
+.react-select__control--is-focused {
+    outline: none !important;
+    border-bottom-color: var(--color-primary) !important;
+}
+
+.form-group.floating input, 
+.date-picker-input, 
+.react-select__control { 
+    height: 30px !important; 
+}
+
+.form-group.floating textarea { 
+    min-height: 80px; 
+    height: auto !important; 
+    resize: vertical; 
+    padding-top: 1.5rem; 
+}
+
+.form-group.floating input, 
+.date-picker-input { 
+    padding-top: 1.0rem !important; 
+}
+
+.react-select__control { 
+    padding: 0 !important; 
+    min-height: 50px !important; 
+}
+
+.react-select__value-container { 
+    height: 100%; 
+    padding: 1rem 0.1rem 0rem 0.1rem !important; 
+    cursor: text !important; 
+}
+
+.react-select__indicators { 
+    align-self: flex-end; 
+    padding-bottom: 0.5rem; 
+    cursor: pointer; 
+}
+
+.react-select__indicator-separator { 
+    display: none !important; 
+}
+
+.form-group.floating label {
+    position: absolute;
+    top: 10px;
+    left: 0rem;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    pointer-events: none;
+    transition: var(--transition-speed);
+}
+
+.form-group.floating:focus-within label, 
+.form-group.floating input:not(:placeholder-shown) + label, 
+.form-group.floating textarea:not(:placeholder-shown) + label, 
+.form-group.floating .date-picker-input:not([value=""]) + label, 
+.form-group.floating.searchable label.active {
+    transform: translateY(-18px) scale(0.80);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.required-mark {
+    color: var(--color-danger);
+    font-weight: bold;
+}
+
+.form-group.required input,
+.form-group.required .react-select__control,
+.form-group.required .date-picker-input {
+    border-bottom-color: var(--color-danger) !important;
+}
+
+.form-group.required label {
+    color: var(--color-danger) !important;
+}
+
+.form-group.floating input:disabled { 
+    background-color: var(--color-bg-content-alt) !important; 
+    cursor: not-allowed; 
+    border-bottom-style: dashed !important; 
+}
+
+.react-select__menu { 
+    background-color: var(--color-bg-content) !important; 
+    border-radius: var(--border-radius-md) !important; 
+    box-shadow: var(--shadow-lg) !important; 
+    margin-top: 8px !important; 
+    z-index: 9999 !important; 
+    border: 1px solid var(--color-border) !important; 
+}
+
+.react-select__option { 
+    padding: 1rem !important; 
+    cursor: pointer; 
+}
+
+.react-select__option--is-focused { 
+    background-color: var(--color-bg-content-alt) !important; 
+}
+
+.react-select__option--is-selected { 
+    background-color: var(--color-primary) !important; 
+    color: var(--color-text-on-primary) !important; 
+}
+
+.react-datepicker-popper { 
+    z-index: 9999 !important; 
+}
+
+.react-datepicker { 
+    background-color: var(--color-bg-content) !important; 
+    border-radius: var(--border-radius-lg) !important; 
+    box-shadow: var(--shadow-lg) !important; 
+    border: 1px solid var(--color-border) !important; 
+    font-family: 'Roboto', sans-serif; 
+    padding: 0.5rem; 
+}
+
+.react-datepicker__header { 
+    background-color: transparent !important; 
+    border-bottom: 1px solid var(--color-border) !important; 
+    padding-top: 1rem; 
+}
+
+.react-datepicker__current-month { 
+    font-size: 1.1rem; 
+    font-weight: 700; 
+    color: var(--color-text-primary); 
+    padding-bottom: 1rem; 
+}
+
+.react-datepicker__navigation { 
+    top: 1rem; 
+}
+
+.react-datepicker__navigation-icon::before { 
+    border-color: var(--color-primary) !important; 
+    border-width: 2px 2px 0 0 !important; 
+}
+
+.react-datepicker__day-name { 
+    width: 36px; 
+    line-height: 2rem; 
+    color: var(--color-text-secondary); 
+    font-weight: 600; 
+    font-size: 0.8rem; 
+    margin: 0.2rem; 
+}
+
+.react-datepicker__day { 
+    width: 36px; 
+    height: 36px; 
+    padding: 0 !important; 
+    margin: 0.2rem; 
+    line-height: 36px !important; 
+    border-radius: var(--border-radius-sm) !important; 
+    transition: var(--transition-speed); 
+    font-weight: 500; 
+    cursor: pointer; 
+}
+
+.react-datepicker__day:hover { 
+    background-color: var(--color-bg-content-alt) !important; 
+    border-radius: 50% !important; 
+    color: var(--color-text-primary) !important; 
+}
+
+.react-datepicker__day--selected { 
+    background-color: var(--color-primary) !important; 
+    color: var(--color-text-on-primary) !important; 
+    border-radius: 50% !important; 
+    font-weight: 700; 
+}
+
+.react-datepicker__day--today { 
+    font-weight: 700; 
+    background-color: rgba(var(--color-primary-rgb), 0.1); 
+}
+
+.react-datepicker__day--outside-month { 
+    color: var(--color-text-secondary) !important; 
+    opacity: 0.4; 
+}
+
+.form-actions { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-top: 3rem; 
+    padding: 1.5rem 2.5rem; 
+    background-color: var(--color-bg-content-alt); 
+    border-top: 1px solid var(--color-border); 
+}
+
+.btn { 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 0.5rem; 
+    padding: 0.8rem 1.75rem; 
+    border-radius: var(--border-radius-md); 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    cursor: pointer; 
+    transition: var(--transition-speed); 
+    text-decoration: none; 
+    border: none; 
+}
+
+.btn-primary, .btn-success { 
+    background-image: var(--gradient-hero); 
+    color: var(--color-text-on-primary); 
+    box-shadow: 0 4px 15px rgba(var(--color-primary-rgb), 0.3); 
+}
+
+.btn-secondary { 
+    background-color: var(--color-bg-content-alt); 
+    color: var(--color-text-secondary); 
+    border: 1px solid var(--color-border); 
+    box-shadow: var(--shadow-sm); 
+}
+
+.btn:hover { 
+    transform: translateY(-3px); 
+}
+
+.btn-primary:hover, .btn-success:hover { 
+    box-shadow: 0 7px 25px rgba(var(--color-primary-rgb), 0.45); 
+    filter: brightness(1.1); 
+}
+
+.btn-secondary:hover { 
+    background-color: var(--color-bg-content); 
+    color: var(--color-text-primary); 
+    border-color: var(--color-border); 
+    box-shadow: var(--shadow-md); 
+}
+
+.form-grid-checkboxes { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 1rem 2rem; 
+    padding: 1rem 0; 
+}
+
+.toggle-switch-wrapper { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    width: 100%; 
+    padding: 0.5rem 0; 
+}
+
+.toggle-switch-label { 
+    font-size: 0.95rem; 
+    color: var(--color-text-primary); 
+    font-weight: 500; 
+    cursor: pointer; 
+    margin-right: 1rem; 
+}
+
+.toggle-switch { 
+    position: relative; 
+    display: inline-block; 
+    width: 50px; 
+    height: 28px; 
+    flex-shrink: 0; 
+}
+
+.toggle-switch input { 
+    opacity: 0; 
+    width: 0; 
+    height: 0; 
+}
+
+.slider { 
+    position: absolute; 
+    cursor: pointer; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0; 
+    background-color: var(--color-border); 
+    transition: .4s; 
+    border-radius: 28px; 
+}
+
+.slider:before { 
+    position: absolute; 
+    content: ""; 
+    height: 20px; 
+    width: 20px; 
+    left: 4px; 
+    bottom: 4px; 
+    background-color: var(--color-bg-content); 
+    transition: .4s; 
+    border-radius: 50%; 
+    box-shadow: var(--shadow-sm); 
+}
+
+input:checked + .slider { 
+    background-color: var(--color-primary); 
+}
+
+input:checked + .slider:before { 
+    transform: translateX(22px); 
+}
+
+.form-text { 
+    font-size: 0.8rem; 
+    color: var(--color-text-secondary); 
+    margin-top: 0.25rem; 
+    display: block; 
+}
+
+/* Schedule Styles - Mejorados con Variables Globales */
+.schedule-input { 
+    position: relative; 
+    margin-bottom: 2rem; 
+    background-color: var(--color-bg-content);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+}
+
+.schedule-input label { 
+    position: absolute; 
+    top: -10px; 
+    left: 15px; 
+    font-size: 1rem; 
+    color: var(--color-text-secondary); 
+    pointer-events: none; 
+    transition: var(--transition-speed); 
+    background: var(--color-bg-content); 
+    padding: 0 0.5rem; 
+    z-index: 1;
+}
+
+.schedule-input label.active { 
+    color: var(--color-primary); 
+    font-weight: 600; 
+}
+
+.schedule-table-container { 
+    margin-top: 1.5rem; 
+    overflow-x: auto; 
+}
+
+.schedule-input-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    background: var(--color-bg-content); 
+    border-radius: var(--border-radius-md); 
+    box-shadow: var(--shadow-sm); 
+    min-width: 500px; 
+}
+
+.schedule-input-table th, 
+.schedule-input-table td { 
+    padding: 0.75rem 0.5rem; 
+    border: 1px solid var(--color-border); 
+    text-align: center; 
+}
+
+.schedule-input-table th { 
+    background-color: var(--color-primary); 
+    color: var(--color-text-on-primary); 
+    font-weight: 600; 
+}
+
+.schedule-input-table tr:nth-child(even) { 
+    background-color: var(--color-bg-content-alt); 
+}
+
+.schedule-input-table tr:hover { 
+    background-color: rgba(var(--color-primary-rgb), 0.1); 
+}
+
+.day-checkbox { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+    font-weight: 500; 
+}
+
+.day-checkbox input[type="checkbox"] { 
+    margin-right: 0.5rem; 
+    transform: scale(1.2); 
+    cursor: pointer;
+}
+
+.day-checkbox label {
+    cursor: pointer;
+    position: static;
+    background: none;
+    padding: 0;
+}
+
+.time-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.time-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.time-input { 
+    width: 100px; 
+    padding: 0.5rem; 
+    border: 1px solid var(--color-border); 
+    border-radius: var(--border-radius-sm); 
+    background: var(--color-bg-content); 
+    text-align: center; 
+    transition: var(--transition-speed);
+}
+
+.time-input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.2);
+}
+
+.time-input:disabled { 
+    background: var(--color-bg-content-alt); 
+    opacity: 0.6; 
+    cursor: not-allowed; 
+}
+
+.btn-add-slot, .btn-remove-slot {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--border-radius-sm);
+    transition: var(--transition-speed);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+}
+
+.btn-add-slot:hover, .btn-remove-slot:hover {
+    background-color: rgba(var(--color-primary-rgb), 0.1);
+}
+
+.btn-remove-slot {
+    color: var(--color-danger);
+}
+
+.btn-remove-slot:hover {
+    background-color: rgba(var(--color-danger-rgb), 0.1);
+}
+
+.schedule-summary { 
+    margin-top: 1.5rem; 
+    background-color: var(--color-bg-content-alt);
+    padding: 1rem;
+    border-radius: var(--border-radius-md);
+}
+
+.schedule-summary h6 { 
+    font-size: 0.9rem; 
+    color: var(--color-text-secondary); 
+    margin-bottom: 0.5rem; 
+}
+
+.schedule-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 0.5rem; 
+    background-color: var(--color-bg-content); 
+    border-radius: var(--border-radius-sm); 
+    overflow: hidden; 
+    box-shadow: var(--shadow-sm); 
+}
+
+.schedule-table th, 
+.schedule-table td { 
+    padding: 0.75rem; 
+    text-align: left; 
+    border-bottom: 1px solid var(--color-border); 
+}
+
+.schedule-table th { 
+    background-color: var(--color-bg-content-alt); 
+    font-weight: 600; 
+    color: var(--color-text-primary); 
+}
+
+.schedule-table tr:hover { 
+    background-color: rgba(var(--color-primary-rgb), 0.05); 
+}
+
+.schedule-table tbody tr:last-child td { 
+    border-bottom: none; 
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .form-container { padding: 1.5rem; }
+    .form-grid { margin: 0 -0.75rem; }
+    .form-col-1, .form-col-2, .form-col-3, .form-col-4, .form-col-5, .form-col-6 { flex-basis: 50%; padding: 0 0.75rem; }
+    .form-col-7, .form-col-8, .form-col-9, .form-col-10, .form-col-11, .form-col-12 { flex-basis: 100%; padding: 0 0.75rem; }
+    .form-card-body { padding: 2rem; }
+    .form-actions { margin-left: -2rem; margin-right: -2rem; margin-bottom: -2rem; }
+    .schedule-input-table th, .schedule-input-table td { padding: 0.5rem; font-size: 0.9rem; }
+    .time-input { width: 70px; }
+}
+
+@media (max-width: 768px) {
+    .form-container { padding: 0.5rem; background-color: var(--color-bg-content); }
+    .form-card.modern { border: none; box-shadow: none; border-radius: 0; }
+    .form-card-header { padding: 1.5rem 1rem; }
+    .form-card-body { padding: 1.5rem 1rem; }
+    .form-grid { margin: 0; }
+    .form-col-1, .form-col-2, .form-col-3, .form-col-4, .form-col-5, .form-col-6, .form-col-7, .form-col-8, .form-col-9, .form-col-10, .form-col-11, .form-col-12 { flex-basis: 100%; padding: 0; }
+    .form-stepper { padding: 0.5rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .form-stepper::-webkit-scrollbar { display: none; }
+    .nav-tab { flex: 0 0 auto; white-space: nowrap; font-size: 0.85rem; }
+    .form-actions { flex-direction: column-reverse; gap: 1rem; padding: 1.5rem 1rem; margin-left: -1rem; margin-right: -1rem; margin-bottom: -1.5rem; background-color: transparent; }
+    .form-actions .btn { width: 100%; }
+    .form-actions div[style*="flex: 1"] { display: none; }
+    .react-select__control { min-height: 60px !important; }
+    .schedule-input-table { font-size: 0.8rem; min-width: 300px; }
+    .schedule-input-table th, .schedule-input-table td { padding: 0.4rem; }
+    .time-input { width: 60px; font-size: 0.8rem; }
+    .day-checkbox { font-size: 0.8rem; }
+    .schedule-input { padding: 1rem; }
+    .time-slot { flex-wrap: wrap; }
+}

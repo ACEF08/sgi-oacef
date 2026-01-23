@@ -1,0 +1,37 @@
+/* src/components/common/Modal.css */
+
+/* 
+  Aunque Bootstrap maneja la mayoría de los estilos del modal,
+  podemos añadir aquí personalizaciones y mejoras.
+*/
+
+/* Sombra más pronunciada y bordes redondeados para un look moderno */
+.modal-content {
+    border-radius: 0.75rem !important; /* Usamos !important para sobreescribir Bootstrap si es necesario */
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.modal-header {
+    border-bottom: none; /* Quitamos el borde inferior de la cabecera */
+    padding: 1.5rem;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--color-lighter);
+    padding: 1rem;
+}
+
+/* Estilo para un ícono personalizado en la cabecera del modal */
+.icon-platform {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}

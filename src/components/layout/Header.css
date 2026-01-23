@@ -1,0 +1,533 @@
+/* src/components/layout/Header.css - VERSIÓN CON CLASES PERSONALIZADAS (SOLUCIÓN DEFINITIVA) */
+
+.main-header { 
+    height: var(--header-height); 
+    position: fixed; 
+    top: 0; 
+    left: var(--sidebar-width); 
+    right: 0; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 0 1.5rem; 
+    background: var(--gradient-header); 
+    border-bottom: 1px solid transparent; 
+    z-index: 1030; 
+    transition: left var(--transition-speed) ease-in-out; 
+    box-shadow: var(--shadow-md); 
+    gap: 1.5rem; 
+}
+
+.sidebar-collapse .main-header { 
+    left: var(--sidebar-collapsed-width); 
+}
+
+.header-left, .header-right { 
+    display: flex; 
+    align-items: center; 
+    gap: 1.5rem; 
+}
+
+.toggle-button { 
+    background: none; 
+    border: none; 
+    color: var(--color-text-on-primary); 
+    font-size: 1.2rem; 
+    cursor: pointer; 
+    padding: 0.5rem; 
+    border-radius: 50%; 
+    transition: background-color 0.2s ease; 
+}
+
+.toggle-button:hover { 
+    background-color: rgba(255, 255, 255, 0.15); 
+}
+
+.header-title { 
+    font-size: 1.2rem; 
+    font-weight: 500; 
+    color: var(--color-text-on-primary); 
+    white-space: nowrap; 
+}
+
+.header-search { 
+    flex-grow: 1; 
+    max-width: 500px; 
+    min-width: 200px; 
+    position: relative; /* Necesario para posicionar el panel de resultados */
+}
+
+.header-search .input-group { 
+    border-radius: var(--border-radius-md); 
+    background-color: rgba(255, 255, 255, 0.15); 
+    transition: background-color 0.2s ease; 
+}
+
+.header-search:hover .input-group { 
+    background-color: rgba(255, 255, 255, 0.25); 
+}
+
+.header-search .form-control { 
+    background: transparent; 
+    border: none; 
+    color: var(--color-text-on-primary); 
+    height: auto; 
+    padding: 0.5rem 1rem; 
+}
+
+.header-search .form-control::placeholder { 
+    color: var(--color-text-on-primary-muted); 
+}
+
+.header-search .form-control:focus { 
+    box-shadow: none; 
+    background-color: rgba(0, 0, 0, 0.1); 
+}
+
+.header-search .input-group-text { 
+    background: transparent; 
+    border: none; 
+    color: var(--color-text-on-primary); 
+    padding-left: 1.2rem; 
+}
+
+/* --- PANEL DE RESULTADOS DE BÚSQUEDA --- */
+.search-results-panel {
+    position: absolute;
+    top: calc(100% + 5px); /* Un poco más cerca que los otros paneles */
+    left: 0;
+    right: 0;
+    background-color: var(--color-bg-content);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-xl);
+    max-height: 450px;
+    overflow-y: auto;
+    z-index: 1040;
+    opacity: 0; 
+    visibility: hidden; 
+    transform: translateY(10px) scale(0.98); 
+    transform-origin: top center; 
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; 
+}
+
+.search-results-panel.show {
+    opacity: 1; 
+    visibility: visible; 
+    transform: translateY(0) scale(1);
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 0.2s ease;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background-color: var(--color-bg-content-alt);
+}
+
+.result-icon {
+    font-size: 1.2rem;
+    color: var(--color-text-secondary);
+}
+
+.result-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.result-title {
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.result-description {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.search-feedback {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+
+.theme-switch-wrapper .nav-link, .notification-bell { 
+    font-size: 1.2rem; 
+    color: var(--color-text-on-primary); 
+    cursor: pointer; 
+    opacity: 0.9; 
+    transition: opacity 0.2s ease, transform 0.2s ease; 
+}
+
+.theme-switch-wrapper .nav-link:hover, .notification-bell:hover { 
+    opacity: 1; 
+    transform: scale(1.1); 
+}
+
+/* ==========================================================================
+   WIDGET DE NOTIFICACIONES
+   ========================================================================== */
+
+.notification-wrapper { 
+    position: relative; 
+}
+
+.notification-button { 
+    background: none; 
+    border: none; 
+    color: var(--color-text-on-primary); 
+    font-size: 1.2rem; 
+    cursor: pointer; 
+    padding: 0.5rem; 
+    position: relative; 
+    opacity: 0.9;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.notification-button:hover { 
+    opacity: 1; 
+    transform: scale(1.1);
+}
+
+.notification-badge { 
+    position: absolute; 
+    top: -2px; 
+    right: -6px; 
+    font-size: 0.6rem; 
+    width: 18px; 
+    height: 18px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border: 2px solid var(--color-primary-dark); 
+    background-color: var(--color-danger); 
+    color: var(--color-text-on-primary); 
+    border-radius: 50%; 
+}
+
+.notification-panel { 
+    position: absolute; 
+    top: calc(100% + 12px); 
+    right: 0; 
+    width: 350px; 
+    background-color: var(--color-bg-content); 
+    border-radius: var(--border-radius-lg); 
+    box-shadow: var(--shadow-xl); 
+    opacity: 0; 
+    visibility: hidden; 
+    transform: translateY(10px) scale(0.95); 
+    transform-origin: top right; 
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; 
+    z-index: 1050; 
+}
+
+.notification-panel.show { 
+    opacity: 1; 
+    visibility: visible; 
+    transform: translateY(0) scale(1); 
+}
+
+.notification-header { 
+    padding: 0.8rem 1.2rem; 
+    font-weight: 600; 
+    color: var(--color-text-primary); 
+    border-bottom: 1px solid var(--color-border); 
+}
+
+.notification-body { 
+    max-height: 400px; 
+    overflow-y: auto; 
+}
+
+.notification-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 1rem; 
+    padding: 1rem 1.2rem; 
+    border-bottom: 1px solid var(--color-border); 
+    transition: background-color 0.2s ease; 
+}
+
+.notification-item:hover { 
+    background-color: var(--color-bg-content-alt); 
+}
+
+.notification-icon { 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    color: white; 
+    flex-shrink: 0; /* Evita que el icono se encoja */ 
+}
+
+/* Colores basados en el tipo de evento (opcional, pero mejora la UX) */ 
+.notification-icon.reunión { background-color: var(--color-info); } 
+.notification-icon.capacitación { background-color: var(--color-success); } 
+.notification-icon.taller { background-color: var(--color-warning); } 
+.notification-icon.seminario { background-color: var(--color-purple); } 
+.notification-icon.otro { background-color: var(--color-text-secondary); } 
+
+.notification-content { 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.notification-title { 
+    font-weight: 600; 
+    color: var(--color-text-primary); 
+}
+
+.notification-time { 
+    font-size: 0.85rem; 
+    color: var(--color-text-secondary); 
+}
+
+.notification-empty { 
+    padding: 2rem; 
+    text-align: center; 
+    color: var(--color-text-secondary); 
+}
+
+/* ==========================================================================
+   PANEL DE USUARIO
+   ========================================================================== */
+
+.user-panel { 
+    position: relative; 
+}
+
+.user-panel-button { 
+    display: flex; 
+    align-items: center; 
+    background: transparent; 
+    border: none; 
+    cursor: pointer; 
+    border-radius: var(--border-radius-lg); 
+    padding: 4px; 
+    transition: background-color 0.2s ease; 
+}
+
+.user-panel-button:hover { 
+    background-color: rgba(0, 0, 0, 0.1); 
+}
+
+.user-avatar { 
+    width: 38px; 
+    height: 38px; 
+    border-radius: 50%; 
+    border: 2px solid rgba(255, 255, 255, 0.7); 
+    object-fit: cover; 
+    transition: border-color 0.2s ease; 
+}
+
+.user-panel-button:hover .user-avatar { 
+    border-color: #fff; 
+}
+
+.user-info { 
+    text-align: left; 
+    color: var(--color-text-on-primary); 
+    margin-left: 0.75rem; 
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name { 
+    display: block; 
+    font-weight: 600; 
+    font-size: 0.9rem; 
+}
+
+.user-role { 
+    display: block; 
+    font-size: 0.8rem; 
+    color: var(--color-text-on-primary-muted); 
+}
+
+/* --- Menú de Usuario Personalizado --- */ 
+.custom-user-menu { 
+    position: absolute; 
+    top: calc(100% + 12px); 
+    right: 0; 
+    background-color: var(--color-bg-content); 
+    border-radius: var(--border-radius-lg); 
+    box-shadow: var(--shadow-xl); 
+    min-width: 300px; 
+    z-index: 1050; 
+    padding: 0.6rem; 
+    opacity: 0; 
+    visibility: hidden; 
+    transform: translateY(10px) scale(0.95); 
+    transform-origin: top right; 
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; 
+}
+
+.custom-user-menu.show { 
+    opacity: 1; 
+    visibility: visible; 
+    transform: translateY(0) scale(1); 
+}
+
+.custom-menu-header { 
+    padding: 1rem; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); 
+    text-align: center; 
+    border-radius: var(--border-radius-md); 
+}
+
+.dropdown-user-info { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 0.5rem; 
+}
+
+.dropdown-avatar { 
+    width: 64px; 
+    height: 64px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    border: 3px solid rgba(255, 255, 255, 0.8); 
+    margin-bottom: 0.75rem; 
+}
+
+.dropdown-user-name { 
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    color: var(--color-text-on-primary); 
+}
+
+.dropdown-user-email { 
+    font-size: 0.9rem; 
+    color: var(--color-text-on-primary-muted); 
+    opacity: 0.9; 
+}
+
+.dropdown-user-role { 
+    font-size: 0.75rem; 
+    font-weight: 500; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px; 
+    color: var(--color-text-on-primary); 
+    background-color: rgba(255, 255, 255, 0.1); 
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    border-radius: 99px; 
+    padding: 0.25rem 0.75rem; 
+}
+
+.custom-menu-body { 
+    padding: 0.5rem 0; 
+}
+
+.custom-menu-item { 
+    display: flex; 
+    align-items: center; 
+    width: 100%; 
+    padding: 0.8rem 1.5rem; 
+    font-size: 0.95rem; 
+    color: var(--color-text-primary); 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+    text-decoration: none; 
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease; 
+}
+
+.custom-menu-item:hover { 
+    background-color: var(--color-bg-content-alt); 
+    color: var(--color-text-accent); 
+    transform: translateX(4px); 
+}
+
+.custom-menu-item i { 
+    font-size: 1rem; 
+    width: 20px; 
+    text-align: center; 
+    margin-right: 1rem; 
+    color: var(--color-text-secondary); 
+}
+
+.custom-menu-item span { 
+    flex-grow: 1; 
+}
+
+.custom-menu-item:hover i { 
+    color: var(--color-text-accent); 
+}
+
+.custom-menu-divider { 
+    height: 1px; 
+    background-color: var(--color-border); 
+    margin: 0.5rem 0; 
+}
+
+.custom-menu-item.danger { 
+    color: var(--color-danger); 
+}
+
+.custom-menu-item.danger:hover { 
+    background-color: var(--color-badge-red-bg); 
+    color: var(--color-danger-dark); 
+}
+
+.custom-menu-item.danger i, .custom-menu-item.danger:hover i { 
+    color: currentColor; 
+}
+
+/* --- Media Queries --- */ 
+@media (max-width: 992px) { 
+    .main-header { 
+        left: var(--sidebar-collapsed-width); 
+    } 
+} 
+
+@media (max-width: 768px) { 
+    .main-header { 
+        left: 0; 
+        padding: 0 1rem; 
+        gap: 1rem; 
+    } 
+    
+    .header-search, .user-info { 
+        display: none; 
+    } 
+    
+    .user-panel-button { 
+        padding: 4px; 
+    } 
+} 
+
+@media (max-width: 576px) { 
+    .header-title { 
+        display: none; 
+    } 
+    
+    .header-left { 
+        flex-grow: 1; 
+    } 
+    
+    .header-right { 
+        gap: 0.75rem; 
+    } 
+    
+    .notification-panel {
+        width: 280px;
+        right: -50%;
+    }
+}

@@ -1,0 +1,78 @@
+/* src/components/AddAgendaItem.css */
+
+.add-agenda-item-form {
+    background-color: var(--color-bg-content);
+    padding: 1.5rem 2rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Espacio entre los elementos del formulario */
+}
+
+/* --- Grupo de campos en línea (fecha, hora, etc.) --- */
+.form-group-inline {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end; /* Alinear con la base de los inputs */
+}
+
+/* --- Estilos para el SELECT para que imite al FormInput --- */
+.form-group.floating select {
+    width: 100%;
+    height: 54px;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    border-bottom: 2px solid var(--color-border) !important;
+    font-size: 1rem;
+    color: var(--color-text-primary);
+    transition: border-color 0.2s ease-out;
+    padding: 0 0.1rem;
+    cursor: pointer;
+}
+
+.form-group.floating select:focus {
+    outline: none !important;
+    border-bottom-color: var(--color-primary) !important;
+}
+
+.form-group.floating select + label {
+    /* Posicionamos la etiqueta siempre arriba para el select */
+    top: 0;
+    transform: translateY(-50%) scale(0.8);
+    color: var(--color-primary);
+    font-weight: 600;
+    background-color: var(--color-bg-content);
+    padding: 0 0.25rem; 
+    left: 0;
+}
+
+/* --- Botón de Envío --- */
+.submit-button {
+    background: var(--gradient-hero);
+    color: var(--color-text-on-primary);
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: var(--border-radius-md);
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    align-self: flex-start; /* Alinear el botón a la izquierda */
+}
+
+.submit-button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Media query para pantallas más pequeñas */
+@media (max-width: 768px) {
+    .form-group-inline {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: stretch;
+    }
+}
